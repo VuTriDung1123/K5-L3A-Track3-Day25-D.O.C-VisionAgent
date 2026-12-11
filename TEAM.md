@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** D.O.C
+- **Level/lớp:** K5-L3A
+- **Link repo nhóm:** https://github.com/VuTriDung1123/K5-L3A-Track3-Day25-D.O.C-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,10 +11,9 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Vũ Trí Dũng | 2A202603478 | Infra, Sweep & Defense Lead | Host Colab T4 + ngrok, 4 ảnh `sweep`/`injection`, `sweep.py`, `prompts.py`, chạy `sweep` & `stress`, viết Mục 3 & 6 |
+| 2 | Khổng Tiến Dương | 2A202603467 | Data, Geometry & Probe Lead | 6 ảnh `probe`/`abstention`, `prepare_images`, `group_info.json`, gán nhãn `gold.jsonl`, `geometry.py`, `probe.py`, `converter.py`, chạy `probe`, viết Mục 1 & 2 |
+| 3 | Nguyễn Thanh Tùng | 2A202603446 | Core Pipeline, Overlay & QA Lead | 3 ảnh `main` (có chữ viết tay), `overlay.py`, `pipeline.py`, audit `gold.jsonl`, chạy `main`/`overlays`/`report`, viết Mục 0, 4, 5, 7, 8 & QA chốt bài |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -54,3 +53,17 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
   - Cách thiết kế hệ thống phòng thủ visual prompt injection nhiều lớp theo nguyên tắc Zero-Trust (tách dữ liệu ảnh `UNTRUSTED` khỏi chỉ thị hệ thống, lớp dò injection riêng và hậu kiểm nhất quán) và cách bảo toàn tính toàn vẹn chuỗi băm `raw_traces.jsonl` khi làm việc nhóm.
 - Khó khăn và cách xử lý:
   - Gặp lỗi `404` khi `ping` do gõ thiếu số `1` ở đuôi `/v1` của `VLM_BASE_URL`, lỗi `pyngrok` (`Authtoken already set`) khi chạy lại Cell 6 trên cùng phiên Colab và lỗi `401` khi đổi `VLM_API_KEY`; đã xử lý bằng cách bỏ qua bước ghi lại authtoken khi đã lưu sẵn, cập nhật đúng URL/key mới và xác nhận `ping -> pong` ổn định trước khi chạy `sweep`.
+
+## NguyenThanhTung-2A202603446
+
+- Vai trò: Core Pipeline, Overlay & QA Lead (Người 3)
+- Phần đã làm (file / commit):
+  - Chuẩn bị 3 ảnh BYOD sạch PII cho tập `main` (`dmg_01.jpg`, `pod_01.jpg`, `inv_01.jpg` có chữ viết tay) và hoàn thiện `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`) + `src/lab25/pipeline.py` (`enforce_consistency`) đạt 5/5 test pass ngay sau khi rebase lên `geometry.py` (commit `ea13f6d`).
+  - Rà soát chéo `submission/gold.jsonl`, chạy gate `run_lab.py check` (`=> OK`) và toàn bộ `pytest tests/test_public.py` (23/23 PASS) trước khi gọi model.
+  - Chạy `run_lab.py main` (nối đuôi chuỗi hash `raw_traces.jsonl`), `run_lab.py overlays` (15 ảnh overlay cho `main` + `stress`) và `run_lab.py report` (sinh `outputs/metrics_auto.md`).
+  - Hoàn thiện Mục 0, 4, 5, 7 (Handwriting Case `inv_01`, `trace_id = ae4fe4af90534d48`), Mục 8 trong `submission/report.md`, hoàn thiện bảng chung & mục cá nhân trong `TEAM.md`, và chạy QA checklist chốt bài (11/11 mục `submission/`, không còn mục trống, không `__pycache__`).
+- Điều đã hiểu được:
+  - Vai trò thiết yếu của hậu kiểm `enforce_consistency` trong việc biến đầu ra VLM không ổn định thành schema hợp lệ (ví dụ tự động xoá box khi model `ABSTAIN` ở `abs_occluded_invoice`) và lý do lỗi "đúng quyết định, sai bằng chứng" là rủi ro nguy hiểm nhất trong hệ thống Vision Agent.
+  - Cách kiểm chứng trực quan bằng overlay (`GOLD` vs `PRED`) kết hợp đối chiếu `raw_response` trong `raw_traces.jsonl` để đánh giá trung thực ca chữ viết tay và không diễn giải quá mức trên cỡ mẫu nhỏ (`N = 3`).
+- Khó khăn và cách xử lý:
+  - Gặp lỗi `401 AuthenticationError` khi chạy `run_lab.py main` do `VLM_API_KEY` đổi sau khi Colab khởi động lại cell; đã cập nhật key mới từ Người 1 vào `.env` (gitignored) và biến môi trường, xác nhận `raw_traces.jsonl` không bị ảnh hưởng rồi chạy thành công `main`, `overlays` và `report`.
