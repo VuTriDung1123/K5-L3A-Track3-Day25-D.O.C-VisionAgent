@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Hardcover Planner",
+            "amount": "110,000"
+          },
+          {
+            "name": "Highlighter Set",
+            "amount": "40,000"
+          },
+          {
+            "name": "USB-C Cable 1.5m",
+            "amount": "85,000"
+          }
+        ],
+        "total": "235,000"
+      },
+      "items_sum": 235000.0,
+      "total": 235000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Spiral Notebook x1",
+            "amount": "60,000"
+          },
+          {
+            "name": "Marker Set x1",
+            "amount": "120,000"
+          }
+        ],
+        "total": "180,000"
+      },
+      "items_sum": 180000.0,
+      "total": 180000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Cardboard Storage Box — 150,000 VND",
+            "amount": "150000"
+          },
+          {
+            "name": "Express Delivery Fee — 100,000 VND",
+            "amount": "100000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Spiral Notebook x2",
+            "amount": "60,000"
+          },
+          {
+            "name": "Gel Pen Pack x1",
+            "amount": "45,000"
+          },
+          {
+            "name": "Desk Organizer x1",
+            "amount": "145,000"
+          }
+        ],
+        "total": "250,000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

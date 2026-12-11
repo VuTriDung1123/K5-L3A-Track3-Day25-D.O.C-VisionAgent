@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "image_id": "inv_01",
+      "use_zoom": false,
+      "answer": "250,000 VND",
+      "zoom_steps": [],
+      "trace_ids": [
+        "41dba8803b8a47b9"
+      ],
+      "gold_text": "250,000 VND",
+      "exact": true,
+      "cer": 0.0,
+      "cer_no_diacritics": 0.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "inv_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            250.0,
+            687.0,
+            769.0,
+            917.0
+          ],
+          "crop": "inv_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            53.0,
+            256.0,
+            935.0,
+            714.0
+          ],
+          "crop": "inv_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "024aab2275ff491d",
+        "4030fe242e694674",
+        "7bbc9b4a293f4677"
+      ],
+      "gold_text": "250,000 VND",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": false,
+      "answer": "Received OK - 11/12/2026",
+      "zoom_steps": [],
+      "trace_ids": [
+        "553518644006417a"
+      ],
+      "gold_text": "Received OK - 11/12/2026",
+      "exact": true,
+      "cer": 0.0,
+      "cer_no_diacritics": 0.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            497.0,
+            640.0,
+            877.0,
+            885.0
+          ],
+          "crop": "pod_01_zoom1.png"
+        }
+      ],
+      "trace_ids": [
+        "1501296c0fc748c3",
+        "bf585c48c67742de"
+      ],
+      "gold_text": "Received OK - 11/12/2026",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    }
+  ]
+}
