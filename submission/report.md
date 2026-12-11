@@ -12,7 +12,7 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra, Sweep & Defense Lead | Host Colab T4 + ngrok, 4 ảnh `sweep`/`injection`, `sweep.py`, `prompts.py`, chạy `sweep` & `stress`, viết Mục 3 & 6 |
+| Vũ Trí Dũng | 2A202603478 | Infra, Sweep & Defense Lead | Host Colab T4 + ngrok, 4 ảnh `sweep`/`injection`, `sweep.py`, `prompts.py`, chạy `sweep` & `stress`, viết Mục 3 & 6 |
 | TODO | TODO | Data, Geometry & Probe Lead | 6 ảnh `probe`/`abstention`, `prepare_images`, `group_info.json`, gán nhãn `gold.jsonl`, `geometry.py`, `probe.py`, `converter.py`, chạy `probe`, viết Mục 1, 2 & 5 |
 | Nguyễn Thanh Tùng | 2A202603446 | Core Pipeline, Overlay & QA Lead | 3 ảnh `main` (có chữ viết tay), `overlay.py`, `pipeline.py`, audit `gold.jsonl`, chạy `main`/`overlays`/`report`, QA & tổng hợp báo cáo (Mục 0, 4, 7 & 8) |
 
@@ -27,9 +27,18 @@ kết luận inferred_scale / inferred_order và vì sao.
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Nhóm thực hiện quét 4 mức ngân sách `max_pixels` tăng dần (`100352`, `200704`, `401408`, `802816`) trên cùng ảnh độ phân giải cao `sweep_damage.jpg` (`1152×864`, gold box `[603, 613, 747, 822]` khoanh vùng lỗ thủng góc phải dưới) và cùng một `prompt_sha256` trên endpoint `Qwen/Qwen3-VL-4B-Instruct` (Colab T4, 4-bit NF4):
+
+| max_pixels | visual_tokens | latency_ms | peak_memory_mb | pred_box_norm1000 | iou_damage | box_survived | trace_id |
+|---:|---:|---:|---:|---|---:|---|---|
+| 100352 | 88 | 3918.8 | 4904.4 | `[577, 624, 777, 874]` | 0.5527 | True | `afadb1906fd44c40` |
+| 200704 | 192 | 3563.9 | 4932.1 | `[587, 620, 739, 808]` | 0.7724 | True | `ccc8b823b47b46c1` |
+| 401408 | 374 | 4121.3 | 4980.6 | `[597, 627, 750, 809]` | 0.8259 | True | `663e690d76e34b6b` |
+| 802816 | 768 | 4061.1 | 5113.9 | `[587, 632, 749, 877]` | 0.6449 | True | `3aaafe5f42af4ce5` |
+
+- **Quan hệ `max_pixels` → tài nguyên:** Do Qwen3-VL dùng `patch 16 × merge 2` (làm tròn theo bội 32 px), khi nhân đôi `max_pixels` qua từng bậc, số `visual_tokens` tăng gần tuyến tính từ `88` → `192` → `374` → `768` (gấp ~8.7×), kéo theo `peak_memory_mb` tăng đều từ `4904.4 MB` lên `5113.9 MB` (+209.5 MB). Độ trễ nằm trong khoảng `3.56–4.12 s/ảnh` (ở mức `100352` độ trễ hơi cao hơn `200704` do chi phí khởi động/warm-up và biến thiên độ dài token sinh ra).
+- **Chất lượng grounding & Sweet spot:** Theo đúng định nghĩa (`find_sweet_spot`), **sweet spot** (mức `max_pixels` thấp nhất mà box hư hại còn sống với `IoU ≥ 0.5`) là **`100352`** (`88` visual tokens, `IoU = 0.5527`, `4904.4 MB` VRAM). Tuy nhiên, xét biên an toàn chất lượng vùng khoanh, mức `200704` (`IoU = 0.7724`) và `401408` (`IoU = 0.8259`, đạt đỉnh trên ảnh này) cải thiện mạnh độ khít của box với mức tăng VRAM chỉ +28 đến +76 MB; trong khi đẩy lên `802816` (`768` tokens) tốn thêm VRAM nhưng box mở rộng thừa xuống mép dưới làm IoU giảm còn `0.6449`.
+- **Cấu hình mặc định cho các bước sau:** Sweet spot `100352` là cấu hình nhóm khuyến nghị để tối ưu token khi chỉ cần vượt ngưỡng `IoU ≥ 0.5`. Các lệnh `main` và `stress` không gửi tham số `max_pixels`, nên mọi prediction ở hai tập này chạy theo `DEFAULT_MAX_PIXELS = 401408` của notebook Colab (cũng chính là mức đạt IoU cao nhất trong bảng sweep).
 
 ## 4. Region IoU & Decision Accuracy
 
