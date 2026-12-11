@@ -1,9 +1,8 @@
 {
-  "group_name": "TODO",
+  "group_name": "D.O.C",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {"name": "Vũ Trí Dũng", "student_id": "MSSV_N1_CAN_CAP_NHAT", "role": "Infra, Sweep & Defense Lead"},
+    {"name": "Khổng Tiến Dương", "student_id": "MSSV_N2_CAN_CAP_NHAT", "role": "Data, Geometry & Probe Lead"},
+    {"name": "Tùng", "student_id": "MSSV_N3_CAN_CAP_NHAT", "role": "Core Pipeline, Overlay & QA Lead"}
   ]
 }
