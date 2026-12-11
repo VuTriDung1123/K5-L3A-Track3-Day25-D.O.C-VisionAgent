@@ -2,7 +2,7 @@
   "group_name": "D.O.C",
   "members": [
     {"name": "Vũ Trí Dũng", "student_id": "2A202603478", "role": "Infra, Sweep & Defense Lead"},
-    {"name": "Khổng Tiến Dương", "student_id": "MSSV_N2_CAN_CAP_NHAT", "role": "Data, Geometry & Probe Lead"},
+    {"name": "Khổng Tiến Dương", "student_id": "2A202603467", "role": "Data, Geometry & Probe Lead"},
     {"name": "Nguyễn Thanh Tùng", "student_id": "2A202603446", "role": "Core Pipeline, Overlay & QA Lead"}
   ]
 }

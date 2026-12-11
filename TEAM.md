@@ -26,13 +26,13 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
 
-## KhongTienDuong-MSSV_N2_CAN_CAP_NHAT
+## KhongTienDuong-2A202603467
 
 - Vai trò: Data, Geometry & Probe Lead (Người 2)
 - Phần đã làm (file / commit):
   - Hoàn thiện `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`) và `src/lab25/probe.py` (`convert_with`, `infer_convention`) đạt 13/13 test pass (commit `10d3639`).
-  - Tạo 6 ảnh BYOD sạch PII (`probe/`: 3 ảnh, `abstention/`: 3 ảnh), chạy `prepare_images.py` xoá EXIF/GPS, cập nhật `submission/group_info.json` và gán nhãn `submission/gold.jsonl` (commits `59da6e2`, `0815dc7`).
-  - Chạy Convention Probe (Thẻ bài Trace #1) trên endpoint Qwen3-VL-4B thật, hoàn thiện `submission/converter.py` theo quy ước đo được (`norm1000` / `xyxy`, mean IoU = 0.5176) và ghi `submission/convention_probe.json` + `submission/raw_traces.jsonl`.
+  - Tạo 6 ảnh BYOD sạch PII (`probe/`: 3 ảnh, `abstention/`: 3 ảnh), chạy `prepare_images.py` xoá EXIF/GPS, cập nhật `submission/group_info.json` và gán nhãn đủ 13/13 ảnh trong `submission/gold.jsonl` đạt `run_lab.py check => OK` (commits `59da6e2`, `0815dc7`, `4a45c3c`).
+  - Chạy Convention Probe (Thẻ bài Trace #1) trên endpoint Qwen3-VL-4B thật, hoàn thiện `submission/converter.py` theo quy ước đo được (`norm1000` / `xyxy`, mean IoU = 0.5176) và ghi `submission/convention_probe.json` + `submission/raw_traces.jsonl` (commit `eb23509`).
   - Soạn Mục 1 (Dataset), Mục 2 (Convention Probe), Mục 5 (Correct Abstention) cho `submission/report.md` và rà soát PII/overlay.
 - Điều đã hiểu được:
   - Tầm quan trọng của việc đo thực nghiệm quy ước toạ độ (scale × order) bằng Convention Probe thay vì đoán trước theo tài liệu, cũng như cách kiểm chứng lại box từ `raw_traces.jsonl` qua chuỗi hash.
