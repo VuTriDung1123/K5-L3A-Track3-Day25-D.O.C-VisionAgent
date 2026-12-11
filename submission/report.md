@@ -12,10 +12,9 @@
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| TODO | TODO | Infra, Sweep & Defense Lead | Host Colab T4 + ngrok, 4 ảnh `sweep`/`injection`, `sweep.py`, `prompts.py`, chạy `sweep` & `stress`, viết Mục 3 & 6 |
+| TODO | TODO | Data, Geometry & Probe Lead | 6 ảnh `probe`/`abstention`, `prepare_images`, `group_info.json`, gán nhãn `gold.jsonl`, `geometry.py`, `probe.py`, `converter.py`, chạy `probe`, viết Mục 1, 2 & 5 |
+| Nguyễn Thanh Tùng | 2A202603446 | Core Pipeline, Overlay & QA Lead | 3 ảnh `main` (có chữ viết tay), `overlay.py`, `pipeline.py`, audit `gold.jsonl`, chạy `main`/`overlays`/`report`, QA & tổng hợp báo cáo (Mục 0, 4, 7 & 8) |
 
 ## 1. Dataset (BYOD)
 
